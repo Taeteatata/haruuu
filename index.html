@@ -425,7 +425,7 @@ seita:{name:'세이타',initial:'S',color:'#e07a5f',
  ]}
 };
 const ORDER=['haru','tomoya','yu','ken','hyui','yuki','seita'];
-const PHOTOS=Array.from({length:27},(_,i)=>'haru'+(i+1)+'.jpg');
+const PHOTOS=[1,2,3,4,5,6,7,8,10,11,13,14,15,16,17,26,27].map(n=>'haru'+n+'.jpg');
 
 /* ============ 状态 ============ */
 const KEY='haruPhoneV1';
@@ -638,7 +638,7 @@ function renderInsta(){
     cap:'겨울이다 ❄️ 따뜻하게 입어 자기야',zh:'冬天啦 ❄️ 穿暖一点，宝贝',likes:128},
    {user:S.nick||'you',ava:'assets/img/haru1.jpg',img:'assets/img/haru1.jpg',
     cap:'오늘도 하루 생각 🫶',zh:'今天也在想 Haru 🫶',likes:52},
-   {user:'haru_nexz',ava:'assets/img/haru-avatar.jpg',img:'assets/img/haru20.jpg',
+   {user:'haru_nexz',ava:'assets/img/haru-avatar.jpg',img:'assets/img/haru13.jpg',
     cap:'연습 끝! 보고싶다',zh:'练习结束！想你了',likes:203},
   ];
   $('instaFeed').innerHTML=posts.map((p,i)=>`
@@ -729,10 +729,10 @@ function renderSms(){
 function renderMusic(){
   const tracks=[
    ['voice11.mp3','카페 갈래?','Haru 的语音 · 约你去咖啡馆','haru8.jpg'],
-   ['voice10.mp3','오늘도 예뻐','Haru 的语音 · 今天也漂亮','haru9.jpg'],
+   ['voice10.mp3','오늘도 예뻐','Haru 的语音 · 今天也漂亮','haru14.jpg'],
    ['voice6.mp3','오늘 뭐 했어','Haru 的语音 · 今天干什么了','haru10.jpg'],
    ['voice7.mp3','밥은 먹었어','Haru 的语音 · 吃饭了吗','haru11.jpg'],
-   ['voice14.mp3','잘 자','Haru 的语音 · 晚安','haru12.jpg'],
+   ['voice14.mp3','잘 자','Haru 的语音 · 晚安','haru16.jpg'],
   ];
   $('musicBody').innerHTML=tracks.map(t=>`
    <button class="track" onclick="new Audio('assets/audio/${t[0]}').play()">
