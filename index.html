@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루의 여자친구 폰 · Haru 女朋友的手机</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#2b2f36;display:flex;justify-content:center;min-height:100dvh}
+#phone{width:min(430px,100vw);height:100dvh;max-height:932px;position:relative;overflow:hidden;background:#000;color:#111}
+@media(min-width:500px){#phone{height:min(932px,100dvh);border-radius:36px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.statusbar{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:14px;font-weight:600;z-index:5}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+/* setup */
+#setup{background:url('assets/img/start-bg.jpg') center/cover;padding:0 28px 34px;justify-content:flex-end;text-align:center;color:#fff}
+#setup .card{background:rgba(20,25,20,.45);backdrop-filter:blur(10px);border-radius:26px;padding:22px 20px;margin-bottom:8px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#setup h1{font-size:26px;margin:10px 0 6px}
+#setup p{color:#f2f2f2;line-height:1.7;font-size:14px}
+#setup input{width:100%;padding:15px;border-radius:14px;border:1px solid #ddd;font-size:16px;text-align:center;margin:16px 0}
+.bigbtn{width:100%;padding:15px;border-radius:14px;background:rgba(255,255,255,.92);color:#111;font-size:16px;font-weight:700}
+.fine{font-size:12px;color:#e8e8e8;margin-top:18px;line-height:1.6}
+.bear{font-size:64px}
+/* lock */
+#lock{background:url('assets/img/wallpaper.jpg') center/cover;color:#fff;cursor:pointer}
+#lock .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45))}
+#lock .inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding-top:64px}
+#lock .date{font-size:17px}
+#lock .time{font-size:76px;font-weight:700;line-height:1.1}
+.notif{margin-top:36px;width:88%;background:rgba(255,255,255,.82);color:#111;border-radius:20px;padding:13px 15px;display:flex;gap:11px;backdrop-filter:blur(8px);text-align:left}
+.notif img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.notif b{font-size:14px}.notif span{display:block;font-size:13px;color:#333;margin-top:2px}
+.notif time{margin-left:auto;font-size:11px;color:#777}
+#lock .hint{margin-top:auto;padding-bottom:34px;font-size:13px;opacity:.9}
+/* passcode */
+#pass{background:url('assets/img/wallpaper.jpg') center/cover;color:#fff}
+#pass .shade{position:absolute;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(14px)}
+#pass .inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding-top:90px}
+.dots{display:flex;gap:18px;margin:22px 0 8px}
+.dots i{width:13px;height:13px;border:1.5px solid #fff;border-radius:50%}
+.dots i.fill{background:#fff}
+#passHint{font-size:13px;opacity:.85;height:18px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px;margin-top:26px}
+.pad button{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:30px}
+.pad button:active{background:rgba(255,255,255,.4)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* home */
+#home{background:url('assets/img/wallpaper.jpg') center/cover;padding:0 22px 18px;color:#fff}
+.widget{margin-top:26px;background:rgba(255,255,255,.82);color:#111;border-radius:22px;padding:16px;display:flex;gap:13px;align-items:center;backdrop-filter:blur(6px)}
+.widget img{width:56px;height:56px;border-radius:16px;object-fit:cover}
+.widget b{font-size:15px}.widget span{display:block;font-size:13px;color:#555;margin-top:3px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:34px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#fff;position:relative;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.app .ic{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);overflow:hidden}
+.app .ic svg{width:100%;height:100%;display:block}
+.badge{position:absolute;top:-5px;right:calc(50% - 36px);background:#ff3b30;color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+#home .foot{margin-top:12px;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);line-height:1.7}
+#home .foot button{color:#fff;text-decoration:underline;font-size:11px}
+/* generic app */
+.appbar{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;font-size:16px}
+.appbar .back{font-size:22px;padding:2px 8px}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* kakao list */
+#kakao{background:#fff}
+.chatrow{display:flex;gap:12px;padding:13px 16px;align-items:center;width:100%;text-align:left;border-bottom:1px solid #f2f2f2}
+.chatrow img,.ava{width:52px;height:52px;border-radius:18px;object-fit:cover;flex:none}
+.ava{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:19px}
+.chatrow .mid{flex:1;min-width:0}
+.chatrow b{font-size:15px}
+.chatrow .prev{display:block;color:#888;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.chatrow time{font-size:11px;color:#aaa}
+.unread{background:#ff3b30;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;margin-top:4px}
+/* chat */
+#chat{background:#b2c7d9}
+#chat .appbar{background:#b2c7d9}
+#msgs{flex:1;overflow-y:auto;padding:8px 12px 16px;-webkit-overflow-scrolling:touch}
+.daycap{text-align:center;margin:10px 0}
+.daycap span{background:rgba(0,0,0,.18);color:#fff;font-size:12px;padding:4px 12px;border-radius:12px}
+.row{display:flex;gap:8px;margin:9px 0;align-items:flex-end}
+.row.me{justify-content:flex-end}
+.row img.face{width:38px;height:38px;border-radius:14px;object-fit:cover;flex:none}
+.name{font-size:12px;color:#33475b;margin:0 0 3px 2px}
+.bub{max-width:72%;padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.45;word-break:break-word;position:relative}
+.them .bub{background:#fff;border-top-left-radius:4px}
+.me .bub{background:#fee500;border-top-right-radius:4px}
+.bub .zh{display:block;font-size:12.5px;color:#777;margin-top:3px}
+.me .bub .zh{color:#8a7a00}
+.bub img.photo{width:190px;max-width:100%;border-radius:12px;display:block;cursor:pointer}
+.voice{display:flex;align-items:center;gap:9px;min-width:150px}
+.voice .play{width:30px;height:30px;border-radius:50%;background:#3c1e1e;color:#fee500;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.wave{display:flex;gap:2.5px;align-items:center;flex:1}
+.wave i{width:3px;background:#999;border-radius:2px}
+.voice.playing .wave i{background:#e6a817;animation:wv .7s infinite alternate}
+@keyframes wv{from{transform:scaleY(.5)}to{transform:scaleY(1.25)}}
+.voice small{color:#888}
+.endcard{background:rgba(255,255,255,.92);border-radius:18px;padding:18px;text-align:center;margin:18px 6px;line-height:1.7;font-size:14px}
+#inputbar{display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;align-items:center}
+#fakeinput{flex:1;background:#f2f2f2;border-radius:19px;padding:10px 15px;font-size:15px;min-height:40px;color:#111;cursor:text}
+#fakeinput:empty:before{content:'点这里打字（中文）';color:#aaa}
+#sendbtn{background:#fee500;border-radius:50%;width:40px;height:40px;font-size:17px;flex:none;opacity:.35}
+#sendbtn.ready{opacity:1}
+/* keyboard */
+#kbd{background:#d1d5db;padding:8px 5px calc(10px + env(safe-area-inset-bottom));display:none}
+#kbd.on{display:block}
+.krow{display:flex;justify-content:center;gap:5px;margin:5px 0}
+.key{flex:1;max-width:38px;height:46px;background:#fff;border-radius:7px;font-size:17px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.key:active{background:#fee500}
+.key.wide{max-width:120px;font-size:13px}
+/* album / insta / memo / calendar */
+#album,#memo,#calendar{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+#insta{background:#fff}
+.post{border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:6px}
+.post .head{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.post .head img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.post>img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.post .acts{padding:9px 14px 2px;font-size:21px;display:flex;gap:14px}
+.post .cap{padding:4px 14px;font-size:13.5px;line-height:1.6}
+.post .cap b{margin-right:6px}
+.note{margin:12px 16px;background:#fffbe8;border:1px solid #f0e6b8;border-radius:16px;padding:15px;line-height:1.75;font-size:14px}
+.note b{display:block;margin-bottom:5px;font-size:15px}
+.note .d{color:#aaa;font-size:12px}
+.cal{padding:16px}
+.cal h3{text-align:center}
+.cal table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+.cal td{padding:11px 0;border-radius:50%}
+.cal td.mark{background:#fee500;font-weight:700}
+.cal td.heart{color:#ff4d7e;font-weight:700}
+.event{margin:8px 16px;background:#f7f7f7;border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.6}
+#lightbox{position:absolute;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%}
+
+.dock{margin-top:auto;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);border-radius:28px;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dock .app{font-size:0}
+.notif{opacity:0;transform:translateY(-14px);transition:all .55s ease}
+.notif.show{opacity:1;transform:none}
+.notifs{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:30px}
+.notifs .notif{margin-top:0}
+.lockbtns{position:absolute;bottom:44px;left:0;right:0;display:flex;justify-content:space-between;padding:0 46px}
+.lockbtns span{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:21px}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:rgba(255,255,255,.9)}
+#call{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;color:#fff;background:url('assets/img/wallpaper.jpg') center/cover}
+#call.on{display:flex}
+#call .shade{position:absolute;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+#call .inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding-top:96px;width:100%}
+#call img.face{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7)}
+#call h2{font-size:30px;margin:16px 0 4px}
+#call .sub{opacity:.85;font-size:14px;min-height:20px;text-align:center;padding:0 30px;line-height:1.6}
+.callbtns{margin-top:auto;padding-bottom:64px;display:flex;gap:72px}
+.callbtns button{width:68px;height:68px;border-radius:50%;font-size:29px;color:#fff}
+#acceptBtn{background:#34c759;animation:ring 1s infinite}
+#hangBtn{background:#ff3b30;transform:rotate(135deg)}
+@keyframes ring{50%{transform:scale(1.1)}}
+#picker{position:absolute;left:0;right:0;bottom:0;z-index:40;background:#fff;border-radius:22px 22px 0 0;padding:14px;display:none;max-height:56%;overflow-y:auto}
+#picker.on{display:block}
+#picker .grid{grid-template-columns:repeat(4,1fr);gap:5px}
+#picker img{border-radius:10px}
+#plusbtn{width:36px;height:36px;border-radius:50%;background:#e9e9e9;font-size:20px;flex:none;color:#555}
+#phoneApp,#smsApp,#musicApp{background:#fff}
+#cameraApp{background:#000;color:#fff}
+.camview{flex:1;background:url('assets/img/wallpaper.jpg') center/cover;position:relative}
+.shutter{width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);margin:18px auto}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.track{display:flex;gap:12px;align-items:center;padding:13px 16px;width:100%;text-align:left;border-bottom:1px solid #f2f2f2}
+.track img{width:50px;height:50px;border-radius:10px;object-fit:cover}
+.track span{display:block;color:#888;font-size:12.5px;margin-top:2px}
+.smsbub{max-width:74%;padding:9px 13px;border-radius:19px;background:#e9e9eb;margin:7px 16px;font-size:14.5px;line-height:1.5;width:fit-content}
+</style>
+</head>
+<body>
+<div id="phone">
+
+<!-- 设置昵称 -->
+<section class="screen" id="setup">
+  <div class="card">
+  <div class="bear">🐻‍❄️</div>
+  <h1>하루의 여자친구 폰</h1>
+  <p>你捡到了一部手机。<br>这是 Haru 女朋友的手机——<br>而今天，你就是她。</p>
+  <input id="nickInput" maxlength="12" placeholder="输入你的昵称">
+  <button class="bigbtn" id="startBtn">开始 Day 1 🫶</button>
+  <p class="fine">粉丝自制互动作品，非真人、非官方。<br>剧情与语音均为虚构创作，存档保存在你的浏览器里。</p>
+  </div>
+</section>
+
+<!-- 锁屏 -->
+<section class="screen" id="lock">
+  <div class="shade"></div>
+  <div class="statusbar" style="position:relative;color:#fff"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="inner">
+    <div class="date" id="lockDate">12월 28일 일요일</div>
+    <div class="time">9:02</div>
+    <div class="notifs" id="notifs">
+    <div class="notif">
+      <img src="assets/img/haru-avatar.jpg" alt="">
+      <div><b>KakaoTalk · 하루🫶</b><span>자기야 일어났어?? 보고싶어 ㅠㅠ</span></div>
+      <time>지금</time>
+    </div>
+    <div class="notif">
+      <img src="assets/img/haru4.jpg" alt="">
+      <div><b>Instagram</b><span>haru_nexz 님이 새 게시물을 올렸어요</span></div>
+      <time>5분 전</time>
+    </div>
+    <div class="notif">
+      <img src="assets/img/haru-avatar.jpg" alt="">
+      <div><b>KakaoTalk · 하루🫶</b><span>비밀번호는 내 생일인 거 알지? 🎂</span></div>
+      <time>지금</time>
+    </div>
+    </div>
+    <div class="hint">点击屏幕解锁</div>
+    <div class="lockbtns"><span>🔦</span><span>📷</span></div>
+    <div class="homebar"></div>
+  </div>
+</section>
+
+<!-- 密码 -->
+<section class="screen" id="pass">
+  <div class="shade"></div>
+  <div class="inner">
+    <div style="font-size:16px">암호 입력 · 输入密码</div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div id="passHint">提示：他的生日 🎂</div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<!-- 主屏 -->
+<section class="screen" id="home">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="widget">
+    <img src="assets/img/haru1.jpg" alt="">
+    <div><b id="widgetTitle">Day 1</b><span id="widgetSub">하루가 기다리고 있어요 🫶</span></div>
+  </div>
+  <div class="apps" id="apps"></div>
+  <div class="dock" id="dock"></div>
+  <div class="foot">
+    粉丝自制 · 非真人 · 非官方<br>
+    <button id="resetBtn">重置存档</button>
+  </div>
+</section>
+
+<!-- KakaoTalk 列表 -->
+<section class="screen" id="kakao">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>채팅</div>
+  <div class="scroll" id="chatList"></div>
+</section>
+
+<!-- 聊天 -->
+<section class="screen" id="chat">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="kakao">‹</button><span id="chatTitle"></span></div>
+  <div id="msgs"></div>
+  <div id="inputbar">
+    <button id="plusbtn" title="发照片">＋</button>
+    <div id="fakeinput"></div>
+    <button id="sendbtn">↑</button>
+  </div>
+  <div id="kbd"></div>
+</section>
+
+<!-- 相册 -->
+<section class="screen" id="album">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>사진 · 相册</div>
+  <div class="scroll"><div class="grid" id="albumGrid"></div></div>
+</section>
+
+<!-- Instagram -->
+<section class="screen" id="insta">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>Instagram</div>
+  <div class="scroll" id="instaFeed"></div>
+</section>
+
+<!-- 备忘录 -->
+<section class="screen" id="memo">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>메모 · 备忘录</div>
+  <div class="scroll" id="memoList"></div>
+</section>
+
+<!-- 日历 -->
+<section class="screen" id="calendar">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>캘린더 · 日历</div>
+  <div class="scroll" id="calBody"></div>
+</section>
+
+<!-- 电话/信息/音乐/相机 -->
+<section class="screen" id="phoneApp">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>电话</div>
+  <div class="scroll" id="callLog"></div>
+</section>
+<section class="screen" id="smsApp">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>信息</div>
+  <div class="scroll" id="smsBody"></div>
+</section>
+<section class="screen" id="musicApp">
+  <div class="statusbar"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home">‹</button>音乐</div>
+  <div class="scroll" id="musicBody"></div>
+</section>
+<section class="screen" id="cameraApp">
+  <div class="statusbar" style="color:#fff"><span>9:02</span><span>📶 🔋</span></div>
+  <div class="appbar"><button class="back" data-go="home" style="color:#fff">‹</button>相机</div>
+  <div class="camview"><div class="flash" id="flash"></div></div>
+  <button class="shutter" id="shutter" aria-label="拍照"></button>
+</section>
+<div id="call">
+  <div class="shade"></div>
+  <div class="inner">
+    <img class="face" src="assets/img/haru-avatar.jpg" alt="">
+    <h2>하루🫶</h2>
+    <div class="sub" id="callSub">휴대전화 · 手机来电…</div>
+    <div class="callbtns">
+      <button id="hangBtn">📞</button>
+      <button id="acceptBtn">📞</button>
+    </div>
+  </div>
+</div>
+<div id="picker"><b style="display:block;margin-bottom:10px">选一张照片发给他 📷</b><div class="grid" id="pickerGrid"></div></div>
+<div id="lightbox"><img alt=""></div>
+</div>
+
+<script>
+/* ============ 剧情数据 ============ */
+/* 每步：me=[发出气泡的韩语, 输入框逐字打出的中文]，replies=对方连发（text/voice/photo） */
+const T=(ko,zh)=>({t:'text',ko,zh});
+const V=(src,ko,zh)=>({t:'voice',src,ko,zh});
+const P=(src,ko,zh)=>({t:'photo',src,ko,zh});
+
+const CHATS={
+haru:{name:'하루🫶',avatar:'assets/img/haru-avatar.jpg',color:'#7fb3d5',
+ history:[T('자기야','宝贝'),T('나 이제 일어났어 ㅎㅎ','我刚起床 嘿嘿')],
+ steps:[
+  {me:['일어났어~ 너는?','起来啦~ 你呢？'],replies:[
+    V('assets/audio/voice1.mp3','자기야, 일어났어? 나 연습 가는 길이야. 오늘도 보고 싶어.','宝贝，起来了吗？我在去练习的路上。今天也想你。'),
+    T('오늘 춥대 따뜻하게 입어','听说今天冷，穿暖一点')]},
+  {me:['알겠어 ㅎㅎ 너도 감기 조심해','知道啦 嘿嘿 你也小心别感冒'],replies:[
+    T('걱정해주는 거야??','你在担心我吗？？'),
+    T('그럼 나 오늘 힘낼 수 있어','那我今天有力气了'),
+    T('연습 끝나면 바로 연락할게','练习结束马上联系你'),V('assets/audio/voice8.mp3','연습 끝나고 바로 전화할게, 기다려줘.','练习结束马上给你打电话，等我哦。')]},
+  {me:['밥은 먹었어?','吃饭了吗？'],replies:[
+    V('assets/audio/voice2.mp3','밥은 먹었어? 안 먹었으면 나랑 같이 먹자. 내가 사줄게.','吃饭了吗？没吃的话和我一起吃吧，我请你。'),
+    T('뭐 먹고 싶어?','想吃什么？')]},
+  {me:['마라탕!!','麻辣烫！！'],replies:[
+    T('ㅋㅋㅋ 또 마라탕이야?','哈哈哈 又是麻辣烫？'),
+    T('알겠어 내가 데리러 갈게','好，我去接你'),
+    T('{nick} 취향은 내가 제일 잘 알지','{nick} 的口味我最清楚了')]},
+  {me:['연습은 어때? 힘들지 않아?','练习怎么样？不累吗？'],replies:[
+    T('조금 힘들었는데','有点累来着'),
+    P('assets/img/haru5.jpg','이거 봐 ㅎㅎ 너 생각하면서 찍었어','看这个 嘿嘿 想着你拍的'),
+    V('assets/audio/voice3.mp3','오늘 연습 끝나고 사진 찍었어. 너한테만 보여주는 거야.','今天练习结束后拍了照片，只给你看的。')]},
+  {me:['잘생겼어…','好帅……'],replies:[
+    T('진짜??','真的吗？？'),
+    T('그 말 들으니까 하나도 안 힘들어','听到这句话一点都不累了'),
+    T('나중에 상 줘야 해 ㅎㅎ','之后要给我奖励哦 嘿嘿')]},
+  {me:['뭐 받고 싶어?','想要什么奖励？'],replies:[
+    T('음…','嗯……'),
+    T('머리 쓰다듬어줘','摸摸我的头'),
+    T('그리고 안아줘','还要抱抱我'),
+    T('그거면 돼 🫶','那样就够了 🫶'),V('assets/audio/voice12.mp3','삐졌어? 미안해, 안아줄게.','生气啦？对不起，抱抱你。')]},
+  {me:['알겠어 다 해줄게','好，都给你'],replies:[
+    T('약속한 거다??','说好了哦？？'),
+    T('나 지금 너무 행복해','我现在好幸福'),
+    T('{nick} 좋아해','喜欢 {nick}'),
+    T('내가 더 좋아해','我更喜欢')]},
+  {me:['나도 좋아해 하루야','我也喜欢你，Haru'],replies:[
+    T('ㅠㅠ','呜呜'),
+    T('오늘 하루 종일 이 말만 생각날 것 같아','感觉今天一整天都会想这句话'),V('assets/audio/voice13.mp3','자기야, 사랑해. 오늘도, 내일도.','宝贝，我爱你。今天也是，明天也是。'),
+    T('자기 전에 목소리 들려줄게','睡前让你听我的声音')]},
+  {me:['기다릴게~','我等你~'],replies:[
+    V('assets/audio/voice4.mp3','잘 자, 내 꿈 꿔. 내일도 제일 먼저 연락할게. 좋아해.','晚安，梦到我哦。明天也第一个联系你。喜欢你。'),
+    T('내일은 더 재밌는 거 준비했어','明天准备了更有趣的'),
+    T('기대해줘 자기야 🩵','期待一下吧，宝贝 🩵')],
+   end:'Day 1 끝 · 第一天结束<br>明天，Haru 说准备了更有趣的……<br>（Day 2 敬请期待）'}
+ ]},
+tomoya:{name:'토모야',initial:'T',color:'#e5989b',
+ history:[T('누나~','姐姐~')],
+ steps:[
+  {me:['왜 ㅋㅋ','干嘛 哈哈'],replies:[T('하루 형이 또 자기 자랑해요','Haru 哥又在炫耀了'),T('누나 얘기만 하면 웃어요 ㅋㅋ','一说到姐姐就笑 哈哈')]},
+  {me:['진짜? ㅎㅎ','真的吗？嘿嘿'],replies:[T('네 완전요','对，完全是'),T('부럽다… 나도 연애하고 싶다','好羡慕……我也想谈恋爱')]},
+  {me:['너도 곧 생길 거야','你也会很快有的'],replies:[T('그 말 믿을게요!!','我信这句话了！！'),T('고마워요 누나','谢谢姐姐')],
+   end:'토모야와의 대화 끝 · 和 Tomoya 的聊天结束'}
+ ]},
+yu:{name:'유',initial:'Y',color:'#84a98c',
+ history:[T('안녕하세요','你好')],
+ steps:[
+  {me:['안녕 유야~','你好呀 Yu~'],replies:[T('오늘 하루 형 기분 좋아 보여요','今天 Haru 哥看起来心情很好'),T('덕분인 것 같아요','感觉是托你的福')]},
+  {me:['다행이다 ㅎㅎ','太好了 嘿嘿'],replies:[T('연습도 더 열심히 했어요','练习也更努力了'),T('감사해요','谢谢你')],
+   end:'유와의 대화 끝 · 和 Yu 的聊天结束'}
+ ]},
+ken:{name:'켄',initial:'K',color:'#f2cc8f',
+ history:[T('형수님!!','嫂子！！')],
+ steps:[
+  {me:['ㅋㅋㅋ 왜','哈哈哈 干嘛'],replies:[T('하루 형 간식 좀 챙겨주세요','请给 Haru 哥带点零食'),T('연습 끝나면 배고프대요','他说练习完肚子饿')]},
+  {me:['알겠어 챙길게','好，我会带的'],replies:[T('역시 형수님 최고','果然嫂子最棒'),T('제 것도… ㅎㅎ','我的份也……嘿嘿')],
+   end:'켄과의 대화 끝 · 和 Ken 的聊天结束'}
+ ]},
+hyui:{name:'휴이',initial:'H',color:'#9d8df1',
+ history:[T('누나 저 휴이예요','姐姐，我是 Hyui')],
+ steps:[
+  {me:['안녕 휴이야','你好 Hyui'],replies:[T('하루 형이 누나 사진 보고 웃었어요','Haru 哥看着姐姐照片笑了'),T('비밀인데 알려드려요 ㅎㅎ','是秘密，但告诉你 嘿嘿')]},
+  {me:['귀엽네 ㅋㅋ','好可爱 哈哈'],replies:[T('형한테는 말하지 마세요','别跟哥说哦'),T('약속이에요','说好了')],
+   end:'휴이와의 대화 끝 · 和 Hyui 的聊天结束'}
+ ]},
+yuki:{name:'유키',initial:'Y',color:'#6fb3b8',
+ history:[T('안녕~','你好~')],
+ steps:[
+  {me:['유키 안녕!','Yuki 你好！'],replies:[T('오늘 날씨 춥죠','今天天气冷吧'),T('하루 형이 목도리 챙기래요','Haru 哥说让你带围巾')]},
+  {me:['전해줘서 고마워','谢谢你转达'],replies:[T('형이 직접 말하기 쑥스럽대요 ㅋㅋ','哥说自己说不好意思 哈哈')],
+   end:'유키와의 대화 끝 · 和 Yuki 的聊天结束'}
+ ]},
+seita:{name:'세이타',initial:'S',color:'#e07a5f',
+ history:[T('누나!!','姐姐！！')],
+ steps:[
+  {me:['세이타 왜!!','Seita 干嘛！！'],replies:[T('하루 형이 내일 뭐 준비한대요','Haru 哥说明天准备了什么'),T('저도 궁금해요','我也很好奇')]},
+  {me:['뭔데?? 알려줘','是什么？？告诉我'],replies:[T('비밀이래요 ㅠㅠ','他说是秘密 呜呜'),T('기대하세요 누나','期待吧姐姐')],
+   end:'세이타와의 대화 끝 · 和 Seita 的聊天结束'}
+ ]}
+};
+const ORDER=['haru','tomoya','yu','ken','hyui','yuki','seita'];
+const PHOTOS=Array.from({length:27},(_,i)=>'haru'+(i+1)+'.jpg');
+
+/* ============ 状态 ============ */
+const KEY='haruPhoneV1';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{nick:'',progress:{},likes:{}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const fill=s=>s.replaceAll('{nick}',S.nick||'자기');
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));}
+
+/* ============ 设置/锁屏/密码 ============ */
+function showLock(){show('lock');document.querySelectorAll('#notifs .notif').forEach((n,i)=>{n.classList.remove('show');setTimeout(()=>n.classList.add('show'),350+i*650);});}
+if(S.nick){showLock();}else{show('setup');}
+$('startBtn').onclick=()=>{
+  const v=$('nickInput').value.trim();
+  if(!v){$('nickInput').focus();return;}
+  S.nick=v;save();showLock();
+};
+$('lock').onclick=()=>show('pass');
+let pin='';
+const pad=$('pad');
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(n=>{
+  const b=document.createElement('button');b.textContent=n;
+  b.onclick=()=>{
+    if(n==='')return;
+    if(n==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=n;
+    [...$('dots').children].forEach((d,i)=>d.classList.toggle('fill',i<pin.length));
+    if(pin.length===4){
+      if(pin==='0123'){pin='';[...$('dots').children].forEach(d=>d.classList.remove('fill'));enterHome();}
+      else{$('dots').classList.add('shake');$('passHint').textContent='不对哦…想想他的生日 🎂';
+        setTimeout(()=>{$('dots').classList.remove('shake');pin='';[...$('dots').children].forEach(d=>d.classList.remove('fill'));},450);}
+    }
+  };
+  pad.appendChild(b);
+});
+
+/* ============ 主屏 ============ */
+const ICONS={
+kakao:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fee500"/><path d="M30 13c10 0 18 6.6 18 14.8S40 42.6 30 42.6c-1.7 0-3.3-.2-4.9-.6L16 47l2.4-6.9C14.3 37 12 32.6 12 27.8 12 19.6 20 13 30 13z" fill="#3c1e1e"/></svg>`,
+album:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/>${['#f6c343','#f08a24','#e94f37','#d6336c','#8e44ad','#3b6fd4','#2aa8a0','#7ac74f'].map((c,i)=>`<ellipse cx="30" cy="19" rx="5.5" ry="11" fill="${c}" opacity=".82" transform="rotate(${i*45} 30 30)"/>`).join('')}</svg>`,
+insta:`<svg viewBox="0 0 60 60"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><rect width="60" height="60" fill="url(#ig)"/><rect x="13" y="13" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="30" cy="30" r="8.5" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="41.5" cy="18.5" r="2.6" fill="#fff"/></svg>`,
+memo:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="60" height="17" fill="#f7d54d"/>${[27,36,45].map(y=>`<line x1="12" y1="${y}" x2="48" y2="${y}" stroke="#d8d8d8" stroke-width="3" stroke-linecap="round"/>`).join('')}</svg>`,
+calendar:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><text x="30" y="19" text-anchor="middle" font-size="11" font-weight="600" fill="#ff3b30">일요일</text><text x="30" y="47" text-anchor="middle" font-size="30" font-weight="300" fill="#111">28</text></svg>`,
+phone:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#34c759"/><path d="M18 14c1.5 0 5 6 5 8 0 2.8-3 4-3 6.4 0 3.4 5.6 9.4 9.2 9.4 2.3 0 3.5-3 6.4-3 2 0 8 3.5 8 5 0 4.8-3.6 7.2-7.6 7.2C24.6 47 13 35.4 13 22.6 13 18.6 15.4 14 18 14z" fill="#fff" transform="translate(-1,-1) scale(1.05)"/></svg>`,
+sms:`<svg viewBox="0 0 60 60"><defs><linearGradient id="sm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e07a"/><stop offset="1" stop-color="#12b76a"/></linearGradient></defs><rect width="60" height="60" fill="url(#sm)"/><path d="M30 12c10.5 0 19 7 19 15.6S40.5 43.2 30 43.2c-1.9 0-3.8-.3-5.5-.8L15 47l2.6-7.4C13.9 36.4 11 32.3 11 27.6 11 19 19.5 12 30 12z" fill="#fff"/></svg>`,
+music:`<svg viewBox="0 0 60 60"><defs><linearGradient id="mu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fc5c7d"/><stop offset="1" stop-color="#e8263d"/></linearGradient></defs><rect width="60" height="60" fill="url(#mu)"/><path d="M39 13v24.5a7.5 7.5 0 1 1-3-6.1V20l-13 3v17.5a7.5 7.5 0 1 1-3-6.1V17z" fill="#fff"/></svg>`,
+camera:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#e9e9ec"/><rect x="9" y="19" width="42" height="28" rx="6" fill="#8e8e96"/><rect x="22" y="14" width="16" height="7" rx="3" fill="#8e8e96"/><circle cx="30" cy="33" r="9" fill="#3a3a40"/><circle cx="30" cy="33" r="4.5" fill="#6fb3d9"/><circle cx="45" cy="24" r="2" fill="#fff"/></svg>`,
+clock:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#111"/><circle cx="30" cy="30" r="21" fill="#fff"/><path d="M30 30V18M30 30l8 5" stroke="#111" stroke-width="3.4" stroke-linecap="round"/><path d="M30 30l-4-9" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>`,
+weather:`<svg viewBox="0 0 60 60"><defs><linearGradient id="we" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7bd5"/><stop offset="1" stop-color="#7ec3f2"/></linearGradient></defs><rect width="60" height="60" fill="url(#we)"/><circle cx="23" cy="23" r="9" fill="#ffd60a"/><path d="M20 44a9 9 0 0 1 .8-17.9A12 12 0 0 1 44 30a8 8 0 0 1-2 14z" fill="#fff"/></svg>`,
+maps:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#b8e6c9"/><path d="M0 42 L22 30 L38 38 L60 24 V60 H0z" fill="#8fd0f2"/><path d="M6 52 C20 34 34 40 46 16" stroke="#fff" stroke-width="7" fill="none"/><path d="M42 10c6 0 10 4.4 10 9.8C52 27 42 36 42 36S32 27 32 19.8C32 14.4 36 10 42 10z" fill="#ff3b30"/><circle cx="42" cy="20" r="4" fill="#fff"/></svg>`
+};
+const APPS=[
+ ['kakao','KakaoTalk',1],['album','相册',0],['insta','Instagram',0],['memo','备忘录',0],
+ ['calendar','日历',0],['clock','时钟',0],['weather','天气',0],['maps','地图',0],
+];
+const DOCK=[['phoneApp','phone','电话'],['smsApp','sms','信息'],['musicApp','music','音乐'],['cameraApp','camera','相机']];
+function enterHome(){
+  $('widgetTitle').textContent='Day 1 · '+S.nick+'의 하루';
+  const box=$('apps');box.innerHTML='';
+  APPS.forEach(([id,label,badge])=>{
+    const b=document.createElement('button');b.className='app';
+    b.innerHTML=`<span class="ic">${ICONS[id]}</span>${label}`+
+      (badge&&!(S.progress.haru>0)?`<span class="badge">${badge}</span>`:'');
+    b.onclick=()=>{
+      if(id==='clock'){alert('9:02 · 하루랑 약속한 시간 🫶\n和 Haru 约好的时间');return;}
+      if(id==='weather'){alert('서울 2° 맑음 ❄️\n首尔 2° 晴，Haru 说穿暖一点');return;}
+      if(id==='maps'){alert('📍 마라탕집까지 10분\n到麻辣烫店 10 分钟，他来接你');return;}
+      ({kakao:renderList,album:renderAlbum,insta:renderInsta,memo:renderMemo,calendar:renderCal}[id])();show(id);};
+    box.appendChild(b);
+  });
+  const dock=$('dock');dock.innerHTML='';
+  DOCK.forEach(([screen,icon,label])=>{
+    const b=document.createElement('button');b.className='app';b.title=label;
+    b.innerHTML=`<span class="ic">${ICONS[icon]}</span>`;
+    b.onclick=()=>{({phoneApp:renderPhone,smsApp:renderSms,musicApp:renderMusic,cameraApp:()=>{}}[screen])();show(screen);};
+    dock.appendChild(b);
+  });
+  show('home');
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.go==='home')enterHome();
+  else{renderList();show('kakao');}
+});
+$('resetBtn').onclick=()=>{if(confirm('重置存档？昵称和聊天进度都会清空。')){localStorage.removeItem(KEY);location.reload();}};
+
+/* ============ KakaoTalk 列表 ============ */
+function lastPreview(id){
+  const c=CHATS[id],p=S.progress[id]||0;
+  if(p===0)return c.history[c.history.length-1].ko;
+  const st=c.steps[p-1];return st.replies[st.replies.length-1].ko;
+}
+function renderList(){
+  const box=$('chatList');box.innerHTML='';
+  ORDER.forEach(id=>{
+    const c=CHATS[id];
+    const ava=c.avatar?`<img src="${c.avatar}">`:`<span class="ava" style="background:${c.color}">${c.initial}</span>`;
+    const b=document.createElement('button');b.className='chatrow';
+    b.innerHTML=`${ava}<span class="mid"><b>${c.name}</b><span class="prev">${fill(lastPreview(id))}</span></span>
+      <span><time>오전 9:02</time>${id==='haru'&&!(S.progress.haru>0)?'<br><span class="unread">1</span>':''}</span>`;
+    b.onclick=()=>openChat(id);
+    box.appendChild(b);
+  });
+}
+
+/* ============ 聊天 ============ */
+let cur=null,typed=0,busy=false;
+function bubbleHTML(m,who){
+  if(m.t==='photo')return `<img class="photo" src="assets/img/${m.src.split('/').pop()}" onclick="zoom(this.src)"><span class="zh">${fill(m.zh)}</span>`;
+  if(m.t==='voice')return `<span class="voice" data-src="${m.src}"><button class="play">▶</button><span class="wave">${'<i style="height:14px"></i>'.repeat(14)}</span><small>0:0${3+ (m.ko.length%5)}</small></span><span class="zh">${fill(m.zh)}</span>`;
+  return `${fill(m.ko)}<span class="zh">${fill(m.zh)}</span>`;
+}
+function addMsg(m,who,animate){
+  const c=CHATS[cur],box=$('msgs');
+  const row=document.createElement('div');row.className='row '+(who==='me'?'me':'them');
+  const face=who==='me'?'':(c.avatar?`<img class="face" src="${c.avatar}">`:`<span class="ava face" style="background:${c.color};width:38px;height:38px;border-radius:14px;font-size:15px">${c.initial}</span>`);
+  row.innerHTML=`${face}<div>${who==='me'?'':`<div class="name">${c.name}</div>`}<div class="bub">${bubbleHTML(m,who)}</div></div>`;
+  box.appendChild(row);
+  const v=row.querySelector('.voice');
+  if(v)v.querySelector('.play').onclick=()=>playVoice(v);
+  box.scrollTop=box.scrollHeight;
+  return row;
+}
+let audio=null,playingEl=null;
+function playVoice(el){
+  if(playingEl===el&&audio&&!audio.paused){audio.pause();el.classList.remove('playing');el.querySelector('.play').textContent='▶';return;}
+  if(audio)audio.pause();
+  if(playingEl){playingEl.classList.remove('playing');playingEl.querySelector('.play').textContent='▶';}
+  audio=new Audio(el.dataset.src);playingEl=el;
+  el.classList.add('playing');el.querySelector('.play').textContent='⏸';
+  audio.play().catch(()=>{});
+  audio.onended=()=>{el.classList.remove('playing');el.querySelector('.play').textContent='▶';};
+}
+function openChat(id){
+  cur=id;typed=0;busy=false;
+  $('chatTitle').textContent=CHATS[id].name;
+  $('msgs').innerHTML='<div class="daycap"><span>2026년 12월 28일 일요일</span></div>';
+  $('fakeinput').textContent='';$('kbd').classList.remove('on');
+  const c=CHATS[id],p=S.progress[id]||0;
+  c.history.forEach(m=>addMsg(m,'them'));
+  for(let i=0;i<p;i++){
+    addMsg(T(c.steps[i].me[0],c.steps[i].me[1]),'me');
+    c.steps[i].replies.forEach(m=>addMsg(m,'them'));
+  }
+  if(p>=c.steps.length&&c.steps[p-1].end)addEnd(c.steps[p-1].end);
+  show('chat');
+  $('msgs').scrollTop=$('msgs').scrollHeight;
+}
+function addEnd(html){
+  const d=document.createElement('div');d.className='endcard';d.innerHTML=html;$('msgs').appendChild(d);
+  $('msgs').scrollTop=$('msgs').scrollHeight;
+}
+/* 中文拼音键盘：敲任意键，输入框逐字打出预设中文回复；发送后气泡显示韩语+中文翻译 */
+const hint=document.createElement('div');
+hint.textContent='点键盘打字，发出会自动变成韩语 🫶';
+hint.style.cssText='text-align:center;font-size:12px;color:#666;padding:2px 0 4px';
+$('kbd').appendChild(hint);
+const KROWS=['qwertyuiop','asdfghjkl','zxcvbnm'];
+KROWS.forEach(r=>{
+  const row=document.createElement('div');row.className='krow';
+  [...r].forEach(ch=>{const b=document.createElement('button');b.className='key';b.textContent=ch;b.onclick=typeKey;row.appendChild(b);});
+  $('kbd').appendChild(row);
+});
+const lastRow=document.createElement('div');lastRow.className='krow';
+lastRow.innerHTML='<button class="key wide">中/英</button><button class="key wide" style="flex:3;max-width:none">空格</button><button class="key wide">⌫</button>';
+lastRow.querySelectorAll('button').forEach(b=>b.onclick=typeKey);
+$('kbd').appendChild(lastRow);
+
+function nextMe(){
+  const c=CHATS[cur],p=S.progress[cur]||0;
+  return p<c.steps.length?c.steps[p].me:null;
+}
+$('fakeinput').onclick=()=>{if(nextMe()&&!busy)$('kbd').classList.add('on');};
+function typeKey(){
+  const me=nextMe();if(!me||busy)return;
+  const full=fill(me[1]);
+  if(typed<full.length){typed+=1;$('fakeinput').textContent=full.slice(0,typed);}
+  $('sendbtn').classList.toggle('ready',typed>=full.length);
+}
+document.addEventListener('keydown',e=>{
+  if(!$('chat').classList.contains('on'))return;
+  if(e.key==='Enter'){$('sendbtn').click();}
+  else if(e.key.length===1){$('kbd').classList.add('on');typeKey();}
+});
+$('sendbtn').onclick=async()=>{
+  const me=nextMe();if(!me||busy)return;
+  const full=fill(me[1]);
+  if(typed<full.length){typed=full.length;$('fakeinput').textContent=full;$('sendbtn').classList.add('ready');return;}
+  busy=true;
+  const c=CHATS[cur],p=S.progress[cur]||0,step=c.steps[p];
+  addMsg(T(step.me[0],step.me[1]),'me');
+  $('fakeinput').textContent='';typed=0;$('sendbtn').classList.remove('ready');$('kbd').classList.remove('on');
+  for(const m of step.replies){
+    await new Promise(r=>setTimeout(r,750));
+    addMsg(m,'them');
+  }
+  S.progress[cur]=p+1;save();
+  if(cur==='haru'&&p===3&&!S.callDone){await new Promise(r=>setTimeout(r,1100));incomingCall();}
+  if(step.end){await new Promise(r=>setTimeout(r,600));addEnd(step.end);}
+  busy=false;
+};
+
+/* ============ 相册/动态/备忘录/日历 ============ */
+function zoom(src){$('lightbox').querySelector('img').src=src;$('lightbox').classList.add('on');}
+$('lightbox').onclick=()=>$('lightbox').classList.remove('on');
+function renderAlbum(){
+  $('albumGrid').innerHTML=PHOTOS.map(p=>`<img src="assets/img/${p}" onclick="zoom(this.src)">`).join('');
+}
+function renderInsta(){
+  const posts=[
+   {user:'haru_nexz',ava:'assets/img/haru-avatar.jpg',img:'assets/img/haru4.jpg',
+    cap:'겨울이다 ❄️ 따뜻하게 입어 자기야',zh:'冬天啦 ❄️ 穿暖一点，宝贝',likes:128},
+   {user:S.nick||'you',ava:'assets/img/haru1.jpg',img:'assets/img/haru1.jpg',
+    cap:'오늘도 하루 생각 🫶',zh:'今天也在想 Haru 🫶',likes:52},
+   {user:'haru_nexz',ava:'assets/img/haru-avatar.jpg',img:'assets/img/haru20.jpg',
+    cap:'연습 끝! 보고싶다',zh:'练习结束！想你了',likes:203},
+  ];
+  $('instaFeed').innerHTML=posts.map((p,i)=>`
+   <div class="post">
+     <div class="head"><img src="${p.ava}">${p.user}</div>
+     <img src="${p.img}" onclick="zoom(this.src)">
+     <div class="acts"><button onclick="likePost(${i},this)">${S.likes[i]?'❤️':'🤍'}</button><span>💬</span><span>✈️</span></div>
+     <div class="cap"><b>${p.user}</b>${p.cap}<br><span style="color:#888">${p.zh}</span><br>
+     <span style="color:#888">좋아요 ${p.likes+(S.likes[i]?1:0)}개</span></div>
+   </div>`).join('');
+}
+function likePost(i,btn){S.likes[i]=!S.likes[i];save();renderInsta();}
+function renderMemo(){
+  const notes=[
+   ['追星日记 📓','第一次见到 Haru 的那天，他笑起来像萨摩耶。眉毛好有特点，跳舞的时候又完全不一样……从那天起，我的相册里全是他。','2026.12.20'],
+   ['恋爱小秘密 🫶','他说「내가 더 좋아해」的时候，我假装不信，其实心里开心死了。下次他再问，就告诉他：我也更喜欢你。','2026.12.27'],
+   ['给 Haru 的备忘','· 练习完容易饿，记得带零食<br>· 冷的时候提醒他穿暖<br>· 他撒娇要摸摸头的时候，不许拒绝','2026.12.28'],
+   ['🔒 只有我知道','他的手机密码提示是生日，我的也是。锁屏壁纸是海边的他——那天他回头笑了一下，我没拍到，只拍到背影。','2026.12.28'],
+   ['Day 1 之后……','他说明天准备了更有趣的。到底是什么呢？今晚要早点睡，梦里也要见到他。','2026.12.28'],
+  ];
+  $('memoList').innerHTML=notes.map(n=>`<div class="note"><b>${n[0]}</b>${n[1]}<br><span class="d">${n[2]}</span></div>`).join('');
+}
+function renderCal(){
+  let cells='';const first=2; /* 2026-12-01 周二 */
+  for(let i=0;i<first;i++)cells+='<td></td>';
+  for(let d=1;d<=31;d++){
+    const cls=d===28?'mark':(d===23?'heart':'');
+    cells+=`<td class="${cls}">${d}${d===23?'🤍':''}</td>`;
+    if((first+d)%7===0)cells+='</tr><tr>';
+  }
+  $('calBody').innerHTML=`
+   <div class="cal"><h3>2026년 12월</h3>
+   <table><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+   <tr>${cells}</tr></table></div>
+   <div class="event">🫶 <b>12월 28일</b> · Day 1<br>하루랑 마라탕 먹는 날（和 Haru 吃麻辣烫的日子）</div>
+   <div class="event">🤍 <b>1월 23일</b> · 하루 생일<br>Haru 的生日，提前准备礼物！</div>
+   <div class="event">❄️ <b>12월 29일</b> · Day 2<br>그가 준비한 것…（他准备的东西……）</div>
+   <div class="event">☕ <b>12월 30일</b> · 카페 데이트<br>和 Haru 的咖啡馆约会，他说请我喝甜的</div>
+   <div class="event">🎁 <b>1월 1일</b> · 새해 첫 전화<br>新年第一通电话，要第一个打给他</div>`;
+}
+
+/* ============ 来电/发照片/Dock 应用 ============ */
+let callAudio=null;
+function incomingCall(){
+  $('callSub').textContent='휴대전화 · 手机来电…';
+  $('acceptBtn').style.display='';$('call').classList.add('on');
+  if(navigator.vibrate)navigator.vibrate([300,150,300]);
+}
+$('acceptBtn').onclick=()=>{
+  S.callDone=true;save();
+  $('acceptBtn').style.display='none';
+  $('callSub').innerHTML='자기야, 나 왔어. 보고싶었지?<br>宝贝，我来啦。想我了吧？';
+  callAudio=new Audio('assets/audio/voice5.mp3');callAudio.play().catch(()=>{});
+  callAudio.onended=()=>{$('callSub').innerHTML='자기야, 사랑해. 오늘도, 내일도.<br>宝贝，我爱你。今天也是，明天也是。';
+    callAudio=new Audio('assets/audio/voice13.mp3');callAudio.play().catch(()=>{});};
+};
+$('hangBtn').onclick=()=>{
+  if(callAudio)callAudio.pause();
+  S.callDone=true;save();$('call').classList.remove('on');
+  if(cur==='haru')addMsg(T('전화 받아줘서 고마워 ㅎㅎ','谢谢你接电话 嘿嘿'),'them');
+};
+$('plusbtn').onclick=()=>{
+  $('pickerGrid').innerHTML=PHOTOS.map(p=>`<img src="assets/img/${p}" onclick="sendPhoto('${p}')">`).join('');
+  $('picker').classList.toggle('on');
+};
+async function sendPhoto(p){
+  $('picker').classList.remove('on');if(busy)return;busy=true;
+  addMsg({t:'photo',src:'assets/img/'+p,ko:'',zh:'我发的照片 📷'},'me');
+  const replies=cur==='haru'
+    ?[T('우와 이 사진 좋다','哇，这张照片真好'),V('assets/audio/voice9.mp3','자기 목소리 들으니까 힘이 나.','听到宝贝的声音就有力气了。'),T('저장했어 🫶','我保存啦 🫶')]
+    :[T('오 사진 좋다 ㅎㅎ','哦，照片不错 嘿嘿')];
+  for(const m of replies){await new Promise(r=>setTimeout(r,800));addMsg(m,'them');}
+  busy=false;
+}
+function renderPhone(){
+  $('callLog').innerHTML=`
+   <button class="track" onclick="incomingCall()"><img src="assets/img/haru-avatar.jpg"><div><b>하루🫶</b><span>휴대전화 · 点这里回拨给他</span></div></button>
+   <div class="track"><img src="assets/img/haru4.jpg"><div><b>토모야</b><span>어제 오후 8:14 · 通话 3分钟</span></div></div>
+   <div class="track"><img src="assets/img/haru6.jpg"><div><b>엄마</b><span>어제 오후 6:02 · 通话 12分钟</span></div></div>`;
+}
+function renderSms(){
+  $('smsBody').innerHTML=`
+   <div class="daycap"><span style="background:#eee;color:#888">오늘 오전 8:47</span></div>
+   <div class="smsbub">【택배】오늘 도착 예정입니다 📦<br><span style="color:#888;font-size:12px">快递今天送达——是给 Haru 的礼物！</span></div>
+   <div class="smsbub">【카페】쿠폰이 도착했어요 ☕<br><span style="color:#888;font-size:12px">咖啡券到了，下次和 Haru 一起去</span></div>
+   <div class="smsbub">자기야 이 번호로도 연락해 ㅎㅎ - 하루<br><span style="color:#888;font-size:12px">宝贝，这个号码也可以联系我 - Haru</span></div>`;
+}
+function renderMusic(){
+  const tracks=[
+   ['voice11.mp3','카페 갈래?','Haru 的语音 · 约你去咖啡馆','haru8.jpg'],
+   ['voice10.mp3','오늘도 예뻐','Haru 的语音 · 今天也漂亮','haru9.jpg'],
+   ['voice6.mp3','오늘 뭐 했어','Haru 的语音 · 今天干什么了','haru10.jpg'],
+   ['voice7.mp3','밥은 먹었어','Haru 的语音 · 吃饭了吗','haru11.jpg'],
+   ['voice14.mp3','잘 자','Haru 的语音 · 晚安','haru12.jpg'],
+  ];
+  $('musicBody').innerHTML=tracks.map(t=>`
+   <button class="track" onclick="new Audio('assets/audio/${t[0]}').play()">
+     <img src="assets/img/${t[3]}"><div><b>${t[1]}</b><span>${t[2]} · ▶ 点播放</span></div></button>`).join('');
+}
+$('shutter').onclick=()=>{
+  const f=$('flash');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,120);
+  setTimeout(()=>alert('📸 찍었어! 하루한테 보내줄까?\n拍好啦！发给 Haru 吗？去 KakaoTalk 点 ＋ 发照片吧'),380);
+};
+</script>
+</body>
+</html>
