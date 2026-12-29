@@ -378,49 +378,93 @@ haru:{name:'하루🫶',avatar:'assets/img/haru-avatar.jpg',color:'#7fb3d5',
     V('assets/audio/voice4.mp3','잘 자, 내 꿈 꿔. 내일도 제일 먼저 연락할게. 좋아해.','晚安，梦到我哦。明天也第一个联系你。喜欢你。'),
     T('내일은 더 재밌는 거 준비했어','明天准备了更有趣的'),
     T('기대해줘 자기야 🩵','期待一下吧，宝贝 🩵')],
-   end:'Day 1 끝 · 第一天结束<br>明天，Haru 说准备了更有趣的……<br>（Day 2 敬请期待）'}
+   end:'Day 1 끝 · 第一天结束<br>明天，Haru 说准备了更有趣的……<br>继续点键盘，进入 Day 2 🩵'},
+  {day:'2026년 12월 29일 월요일 · Day 2',me:['좋은 아침~ 꿈에 너 나왔어','早安~ 我梦到你了'],replies:[
+    V('assets/audio/voice15.mp3','자기야, 좋은 아침. 어제 꿈에 나 나왔어? 나는 나왔어.','宝贝，早安。昨天梦到我了吗？我梦到你了。'),
+    T('진짜?? 나도 자기 꿈 꿨어','真的吗？？我也梦到宝贝了')]},
+  {me:['오늘 뭐 준비했어?','今天准备了什么呀？'],replies:[
+    T('비밀… 이라고 하고 싶지만','想说是秘密……但是'),
+    V('assets/audio/voice16.mp3','오늘 카페 데이트 어때? 내가 제일 맛있는 거 사줄게.','今天咖啡馆约会怎么样？我请你喝最好喝的。'),
+    T('어때 자기야?','怎么样，宝贝？')]},
+  {me:['좋아 달달한 거 마시고 싶어','好呀，我想喝甜的'],replies:[
+    T('알겠어 달달한 거 두 개','好，两杯甜的'),
+    P('assets/img/haru15.jpg','이거 오늘 사진 ㅎㅎ 카페 가기 전','这是今天的照片 嘿嘿 去咖啡馆之前'),
+    T('자기한테만 보여주는 거야','只给宝贝看的')]},
+  {me:['이거 귀여워','这张好可爱'],replies:[
+    T('진짜??','真的吗？？'),
+    T('그럼 상으로 머리 쓰다듬어줘','那奖励摸摸头'),
+    T('토모야 형이랑 유 형이 놀렸어 ㅠㅠ','Tomoya 哥和 Yu 哥笑话我了 呜呜')]},
+  {me:['쓰다듬쓰다듬~ 왜 놀렸어?','摸摸头~ 为什么笑话你？'],replies:[
+    T('연애하더니 얼굴 폈대 ㅋㅋ','说我谈恋爱之后脸色都亮了 哈哈'),
+    T('자기 덕분이야','都是托宝贝的福'),
+    T('행복해 🫶','好幸福 🫶')]},
+  {me:['오늘 춥지? 따뜻하게 입었어?','今天冷吧？穿暖了吗？'],replies:[
+    P('assets/img/haru27.jpg','목도리 했어 걱정 마','戴围巾啦，别担心'),
+    T('자기도 따뜻하게 입어','宝贝也穿暖一点'),
+    T('감기 걸리면 나 속상해','感冒了我会难过的')]},
+  {me:['착해~ 저녁 뭐 먹을래?','乖~ 晚上想吃什么？'],replies:[
+    T('자기랑 먹는 거면 다 좋아','和宝贝一起吃，什么都好'),
+    T('마라탕 또?? ㅋㅋ','又是麻辣烫？？哈哈'),
+    T('{nick} 취향 내가 알지','{nick} 的口味我懂的')]},
+  {me:['마라탕이지!','就麻辣烫！'],replies:[
+    T('ㅋㅋㅋ 알겠어 데리러 갈게','哈哈哈 好，我去接你'),
+    V('assets/audio/voice17.mp3','자기야, 오늘도 고생했어. 내일은 내가 더 많이 안아줄게. 사랑해.','宝贝，今天也辛苦了。明天我会抱你更多。我爱你。'),
+    T('내일 Day 3도 기대해줘 자기야 🩵','明天 Day 3 也期待一下吧，宝贝 🩵')],
+   end:'Day 2 끝 · 第二天结束<br>咖啡馆约会和麻辣烫的一天。<br>（Day 3 敬请期待）'}
  ]},
-tomoya:{name:'토모야',initial:'T',color:'#e5989b',
- history:[T('누나~','姐姐~')],
+tomoya:{avatar:'assets/img/avatar-tomoya.jpg',name:'토모야',initial:'T',color:'#e5989b',
+ history:[T('안녕~','你好~')],
  steps:[
-  {me:['왜 ㅋㅋ','干嘛 哈哈'],replies:[T('하루 형이 또 자기 자랑해요','Haru 哥又在炫耀了'),T('누나 얘기만 하면 웃어요 ㅋㅋ','一说到姐姐就笑 哈哈')]},
-  {me:['진짜? ㅎㅎ','真的吗？嘿嘿'],replies:[T('네 완전요','对，完全是'),T('부럽다… 나도 연애하고 싶다','好羡慕……我也想谈恋爱')]},
-  {me:['너도 곧 생길 거야','你也会很快有的'],replies:[T('그 말 믿을게요!!','我信这句话了！！'),T('고마워요 누나','谢谢姐姐')],
+  {me:['왜 ㅋㅋ','干嘛 哈哈'],replies:[T('하루가 또 자기 자랑해','Haru 又在炫耀了'),T('네 얘기만 하면 웃어 ㅋㅋ','一说到你就笑 哈哈')]},
+  {me:['진짜? ㅎㅎ','真的吗？嘿嘿'],replies:[T('응 완전','对，完全是'),T('부럽다… 나도 연애하고 싶다','好羡慕……我也想谈恋爱')]},
+  {me:['너도 곧 생길 거야','你也会很快有的'],replies:[T('그 말 믿을게!!','我信这句话了！！'),T('고마워','谢谢你')]},
+  {me:['오늘 하루랑 카페 가기로 했어','今天和 Haru 约了去咖啡馆'],replies:[T('오~ 데이트네','哦~ 约会啊'),T('하루가 아침부터 신났어 ㅋㅋ','Haru 从早上就很兴奋 哈哈'),T('달달한 거 사달라고 해','让他请你喝甜的')]},
+  {me:['알겠어 ㅎㅎ','知道啦 嘿嘿'],replies:[T('하루 잘 챙겨줘서 고마워','谢谢你照顾 Haru'),T('걔 요즘 제일 행복해 보여','他最近看起来最幸福了')],
    end:'토모야와의 대화 끝 · 和 Tomoya 的聊天结束'}
  ]},
-yu:{name:'유',initial:'Y',color:'#84a98c',
+yu:{avatar:'assets/img/avatar-yu.jpg',name:'유',initial:'Y',color:'#84a98c',
  history:[T('안녕하세요','你好')],
  steps:[
-  {me:['안녕 유야~','你好呀 Yu~'],replies:[T('오늘 하루 형 기분 좋아 보여요','今天 Haru 哥看起来心情很好'),T('덕분인 것 같아요','感觉是托你的福')]},
-  {me:['다행이다 ㅎㅎ','太好了 嘿嘿'],replies:[T('연습도 더 열심히 했어요','练习也更努力了'),T('감사해요','谢谢你')],
+  {me:['안녕 유야~','你好呀 Yu~'],replies:[T('오늘 하루 기분 좋아 보여','今天 Haru 看起来心情很好'),T('네 덕분인 것 같아','感觉是托你的福')]},
+  {me:['다행이다 ㅎㅎ','太好了 嘿嘿'],replies:[T('연습도 더 열심히 했어','练习也更努力了'),T('고마워','谢谢你')]},
+  {me:['유야 요리 잘한다며?','Yu 听说你做饭很好？'],replies:[T('조금 해 ㅎㅎ','会一点 嘿嘿'),T('다음에 다 같이 먹자','下次大家一起吃吧'),T('하루가 제일 많이 먹을 거야 ㅋㅋ','Haru 肯定吃得最多 哈哈')]},
+  {me:['좋아 기대할게','好，期待了'],replies:[T('메뉴는 비밀이야','菜单是秘密'),T('하루한테는 말하지 마','别告诉 Haru')],
    end:'유와의 대화 끝 · 和 Yu 的聊天结束'}
  ]},
-ken:{name:'켄',initial:'K',color:'#f2cc8f',
+ken:{avatar:'assets/img/avatar-ken.jpg',name:'켄',initial:'K',color:'#f2cc8f',
  history:[T('형수님!!','嫂子！！')],
  steps:[
   {me:['ㅋㅋㅋ 왜','哈哈哈 干嘛'],replies:[T('하루 형 간식 좀 챙겨주세요','请给 Haru 哥带点零食'),T('연습 끝나면 배고프대요','他说练习完肚子饿')]},
-  {me:['알겠어 챙길게','好，我会带的'],replies:[T('역시 형수님 최고','果然嫂子最棒'),T('제 것도… ㅎㅎ','我的份也……嘿嘿')],
+  {me:['알겠어 챙길게','好，我会带的'],replies:[T('역시 형수님 최고','果然嫂子最棒'),T('제 것도… ㅎㅎ','我的份也……嘿嘿')]},
+  {me:['간식 샀어 ㅎㅎ','零食买好啦 嘿嘿'],replies:[T('우와!! 뭐 샀어요??','哇！！买了什么？？'),T('하루 형이 다 먹기 전에 저도 주세요','在 Haru 哥吃完之前也给我一点')]},
+  {me:['둘 다 챙겼어 걱정 마','两个人都准备了，别担心'],replies:[T('형수님 짱이에요 🫶','嫂子最棒了 🫶'),T('형이 부러워요 진짜','真羡慕哥')],
    end:'켄과의 대화 끝 · 和 Ken 的聊天结束'}
  ]},
-hyui:{name:'휴이',initial:'H',color:'#9d8df1',
+hyui:{avatar:'assets/img/avatar-hyui.jpg',name:'휴이',initial:'H',color:'#9d8df1',
  history:[T('누나 저 휴이예요','姐姐，我是 Hyui')],
  steps:[
   {me:['안녕 휴이야','你好 Hyui'],replies:[T('하루 형이 누나 사진 보고 웃었어요','Haru 哥看着姐姐照片笑了'),T('비밀인데 알려드려요 ㅎㅎ','是秘密，但告诉你 嘿嘿')]},
-  {me:['귀엽네 ㅋㅋ','好可爱 哈哈'],replies:[T('형한테는 말하지 마세요','别跟哥说哦'),T('약속이에요','说好了')],
+  {me:['귀엽네 ㅋㅋ','好可爱 哈哈'],replies:[T('형한테는 말하지 마세요','别跟哥说哦'),T('약속이에요','说好了')]},
+  {me:['오늘 하루 어땠어?','今天 Haru 怎么样？'],replies:[T('카페 데이트 얘기만 해요 ㅋㅋ','只说咖啡馆约会的事 哈哈'),T('옷도 세 번 갈아입었어요','衣服都换了三次')]},
+  {me:['귀여워 ㅠㅠ','好可爱 呜呜'],replies:[T('누나한테 잘 보이려고요','想在姐姐面前好看一点'),T('이것도 비밀이에요','这个也是秘密')],
    end:'휴이와의 대화 끝 · 和 Hyui 的聊天结束'}
  ]},
-yuki:{name:'유키',initial:'Y',color:'#6fb3b8',
+yuki:{avatar:'assets/img/avatar-yuki.jpg',name:'유키',initial:'Y',color:'#6fb3b8',
  history:[T('안녕~','你好~')],
  steps:[
   {me:['유키 안녕!','Yuki 你好！'],replies:[T('오늘 날씨 춥죠','今天天气冷吧'),T('하루 형이 목도리 챙기래요','Haru 哥说让你带围巾')]},
-  {me:['전해줘서 고마워','谢谢你转达'],replies:[T('형이 직접 말하기 쑥스럽대요 ㅋㅋ','哥说自己说不好意思 哈哈')],
+  {me:['전해줘서 고마워','谢谢你转达'],replies:[T('형이 직접 말하기 쑥스럽대요 ㅋㅋ','哥说自己说不好意思 哈哈')]},
+  {me:['유키 금발 잘 어울려','Yuki 金发很适合你'],replies:[T('진짜요?? 고마워요','真的吗？？谢谢'),T('하루 형이 질투해요 ㅋㅋ','Haru 哥在吃醋 哈哈')]},
+  {me:['ㅋㅋㅋ 귀엽네','哈哈哈 好可爱'],replies:[T('형은 누나 칭찬만 듣고 싶대요','哥说只想听姐姐夸他'),T('많이 해주세요','多夸夸他吧')],
    end:'유키와의 대화 끝 · 和 Yuki 的聊天结束'}
  ]},
-seita:{name:'세이타',initial:'S',color:'#e07a5f',
+seita:{avatar:'assets/img/avatar-seita.jpg',name:'세이타',initial:'S',color:'#e07a5f',
  history:[T('누나!!','姐姐！！')],
  steps:[
   {me:['세이타 왜!!','Seita 干嘛！！'],replies:[T('하루 형이 내일 뭐 준비한대요','Haru 哥说明天准备了什么'),T('저도 궁금해요','我也很好奇')]},
-  {me:['뭔데?? 알려줘','是什么？？告诉我'],replies:[T('비밀이래요 ㅠㅠ','他说是秘密 呜呜'),T('기대하세요 누나','期待吧姐姐')],
+  {me:['뭔데?? 알려줘','是什么？？告诉我'],replies:[T('비밀이래요 ㅠㅠ','他说是秘密 呜呜'),T('기대하세요 누나','期待吧姐姐')]},
+  {me:['카페 데이트였어 ㅎㅎ','是咖啡馆约会 嘿嘿'],replies:[T('역시!! 형 로맨틱해요','果然！！哥好浪漫'),T('누나 좋았어요??','姐姐开心吗？？')]},
+  {me:['응 너무 좋았어','嗯，特别开心'],replies:[T('다행이다 🫶','太好了 🫶'),T('형한테 전해줄게요','我会转告哥的')],
    end:'세이타와의 대화 끝 · 和 Seita 的聊天结束'}
  ]}
 };
@@ -482,7 +526,7 @@ const APPS=[
 ];
 const DOCK=[['phoneApp','phone','电话'],['smsApp','sms','信息'],['musicApp','music','音乐'],['cameraApp','camera','相机']];
 function enterHome(){
-  $('widgetTitle').textContent='Day 1 · '+S.nick+'의 하루';
+  $('widgetTitle').textContent=((S.progress.haru||0)>=10?'Day 2':'Day 1')+' · '+S.nick+'의 하루';
   const box=$('apps');box.innerHTML='';
   APPS.forEach(([id,label,badge])=>{
     const b=document.createElement('button');b.className='app';
@@ -565,6 +609,7 @@ function openChat(id){
   const c=CHATS[id],p=S.progress[id]||0;
   c.history.forEach(m=>addMsg(m,'them'));
   for(let i=0;i<p;i++){
+    if(c.steps[i].day){const dc=document.createElement('div');dc.className='daycap';dc.innerHTML='<span>'+c.steps[i].day+'</span>';$('msgs').appendChild(dc);}
     addMsg(T(c.steps[i].me[0],c.steps[i].me[1]),'me');
     c.steps[i].replies.forEach(m=>addMsg(m,'them'));
   }
@@ -614,6 +659,7 @@ $('sendbtn').onclick=async()=>{
   if(typed<full.length){typed=full.length;$('fakeinput').textContent=full;$('sendbtn').classList.add('ready');return;}
   busy=true;
   const c=CHATS[cur],p=S.progress[cur]||0,step=c.steps[p];
+  if(step.day){const dc=document.createElement('div');dc.className='daycap';dc.innerHTML='<span>'+step.day+'</span>';$('msgs').appendChild(dc);}
   addMsg(T(step.me[0],step.me[1]),'me');
   $('fakeinput').textContent='';typed=0;$('sendbtn').classList.remove('ready');$('kbd').classList.remove('on');
   for(const m of step.replies){
@@ -658,6 +704,7 @@ function renderMemo(){
    ['给 Haru 的备忘','· 练习完容易饿，记得带零食<br>· 冷的时候提醒他穿暖<br>· 他撒娇要摸摸头的时候，不许拒绝','2026.12.28'],
    ['🔒 只有我知道','他的手机密码提示是生日，我的也是。锁屏壁纸是海边的他——那天他回头笑了一下，我没拍到，只拍到背影。','2026.12.28'],
    ['Day 1 之后……','他说明天准备了更有趣的。到底是什么呢？今晚要早点睡，梦里也要见到他。','2026.12.28'],
+   ['Day 2 ☕','咖啡馆约会！他换了三次衣服（Hyui 说的，秘密）。晚上还是麻辣烫，他说和我一起吃什么都好。','2026.12.29'],
   ];
   $('memoList').innerHTML=notes.map(n=>`<div class="note"><b>${n[0]}</b>${n[1]}<br><span class="d">${n[2]}</span></div>`).join('');
 }
@@ -716,7 +763,7 @@ async function sendPhoto(p){
 function renderPhone(){
   $('callLog').innerHTML=`
    <button class="track" onclick="incomingCall()"><img src="assets/img/haru-avatar.jpg"><div><b>하루🫶</b><span>휴대전화 · 点这里回拨给他</span></div></button>
-   <div class="track"><img src="assets/img/haru4.jpg"><div><b>토모야</b><span>어제 오후 8:14 · 通话 3分钟</span></div></div>
+   <div class="track"><img src="assets/img/avatar-tomoya.jpg"><div><b>토모야</b><span>어제 오후 8:14 · 通话 3分钟</span></div></div>
    <div class="track"><img src="assets/img/haru6.jpg"><div><b>엄마</b><span>어제 오후 6:02 · 通话 12分钟</span></div></div>`;
 }
 function renderSms(){
